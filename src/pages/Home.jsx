@@ -209,13 +209,13 @@ function MemoryCarousel() {
               src={apiAssetUrl(activeMemory.imageUrl)}
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+              className="memory-backdrop absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
             />
             <img
               key={activeMemory._id}
               src={apiAssetUrl(activeMemory.imageUrl)}
               alt={activeMemory.title}
-              className="relative z-10 h-full w-full object-contain"
+              className="memory-slide relative z-10 h-full w-full object-contain"
             />
 
             <button
@@ -238,7 +238,7 @@ function MemoryCarousel() {
 
           <div
             key={`${activeMemory._id}-caption`}
-            className="bg-gradient-to-r from-slate-950 via-violet-950 to-slate-950 px-6 py-6 text-white sm:px-10 sm:py-8 lg:px-12"
+            className="memory-caption bg-gradient-to-r from-slate-950 via-violet-950 to-slate-950 px-6 py-6 text-white sm:px-10 sm:py-8 lg:px-12"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -292,34 +292,41 @@ export default function Home() {
       <ActiveWishBanner />
       <LatestAnnouncement />
       <section className="home-hero relative isolate overflow-hidden">
-        <div className="absolute -right-20 top-16 h-72 w-72 rounded-full bg-pink-200/20 blur-3xl" />
-        <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-violet-200/30 blur-3xl" />
+        <div className="home-orb home-orb-pink absolute -right-20 top-16 h-72 w-72 rounded-full bg-pink-200/20 blur-3xl" />
+        <div className="home-orb home-orb-violet absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-violet-200/30 blur-3xl" />
+        <div aria-hidden="true" className="home-particles">
+          <span className="home-particle home-particle-one" />
+          <span className="home-particle home-particle-two" />
+          <span className="home-particle home-particle-three" />
+          <span className="home-particle home-particle-four" />
+          <span className="home-particle home-particle-five" />
+        </div>
 
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 sm:py-18 lg:grid-cols-[1fr_0.9fr] lg:px-8 lg:py-20">
           <div className="home-reveal">
-            <div className="inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-violet-700 shadow-sm backdrop-blur">
+            <div className="home-badge inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-violet-700 shadow-sm backdrop-blur">
               <Sparkles size={16} />
               A circle worth keeping
             </div>
 
-            <h1 className="mt-6 max-w-3xl text-5xl font-black leading-[0.98] tracking-[-0.045em] text-slate-950 sm:text-6xl lg:text-[5.5rem]">
+            <h1 className="home-title mt-6 max-w-3xl text-5xl font-black leading-[0.98] tracking-[-0.045em] text-slate-950 sm:text-6xl lg:text-[5.5rem]">
               Good times deserve
               <span className="mt-2 block text-violet-600">
                 good company.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+            <p className="home-copy mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               FriendsZone is our shared place for celebrations, inside jokes,
               group photos and the stories that make every meetup memorable.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="home-actions mt-7 flex flex-wrap gap-3">
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSdwhTzwyq6_5R1Cd5PeSGq0JOvvScwUCDVuCOAUpCTxBbJPUQ/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-violet-700 px-7 py-4 font-bold text-white shadow-[0_14px_32px_rgba(109,40,217,0.24)] transition hover:-translate-y-1 hover:bg-slate-950"
+                className="home-primary-cta group inline-flex items-center gap-2 rounded-full bg-violet-700 px-7 py-4 font-bold text-white shadow-[0_14px_32px_rgba(109,40,217,0.24)] transition hover:-translate-y-1 hover:bg-slate-950"
               >
                 Join Our Circle <ArrowRight className="transition group-hover:translate-x-1" size={19} />
               </a>
@@ -337,7 +344,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-500">
+            <div className="home-proof mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-500">
               <span className="flex items-center gap-2">
                 <Heart size={17} className="text-pink-500" /> Real friendships
               </span>
@@ -469,7 +476,7 @@ export default function Home() {
           <Link
             key={item.title}
             to={item.link}
-            className="rounded-3xl border border-violet-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            className="home-feature-card rounded-3xl border border-violet-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 text-violet-700 ring-1 ring-violet-100">
               {item.icon}
